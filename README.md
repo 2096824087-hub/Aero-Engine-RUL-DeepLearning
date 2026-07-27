@@ -59,3 +59,35 @@ python 001train_cnn_lstm.py
 
 Bash
 python 001train_lstm_cnn_attention.py
+
+新增（论文实验脚手架）：
+
+- `001train_informer.py`：AST-Informer++ 单次训练脚本（含可学习图、不确定性、风险感知评估）。
+- `010paper_experiment_runner.py`：论文批量实验脚本（多种子、消融、跨 FD001~FD004、risk_k 扫描与 Pareto 图）。
+
+> 是的，`010paper_experiment_runner.py` 需要作为**单独文件**放在项目根目录（与 `001train_informer.py` 同级）。
+
+常用命令：
+
+Bash
+python 001train_informer.py
+
+Bash
+python 010paper_experiment_runner.py
+
+如果你只想跑一个模块（避免“早停后又继续训练”的错觉）：
+
+Bash
+python 010paper_experiment_runner.py --mode multiseed
+
+Bash
+python 010paper_experiment_runner.py --mode ablation --seed 42
+
+Bash
+python 010paper_experiment_runner.py --mode cross_subset --seed 42
+
+Bash
+python 010paper_experiment_runner.py --mode risk_sweep --seed 42
+
+实验输出目录：`paper_outputs/`  
+当终端出现 `🎉 全部实验已完成！`（或某个 mode 的“实验结束”横幅）即表示当前任务跑完，并且会生成对应 PNG 图与 CSV 结果文件。
